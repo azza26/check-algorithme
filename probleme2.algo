@@ -1,0 +1,30 @@
+// Procédure pour calculer le produit scalaire
+// v1 est passé par valeur, v2 par référence, ps par référence
+PROCEDURE dot_product(v1 : tableau de réel, VAR v2 : tableau de réel, n : entier, VAR ps : réel)
+VAR
+    i : entier
+Début
+    ps := 0
+    POUR i de 0 à n-1 FAIRE
+        ps := ps + v1[i] * v2[i]
+    FINPOUR
+Fin
+
+// Algorithme principal pour plusieurs couples de vecteurs
+Algorithme Orthogonalite
+VAR
+    n, i, j, taille : entier
+    v1, v2 : tableau de réel
+    ps : réel
+Début
+    Lire n // nombre de couples de vecteurs
+
+    POUR i de 1 à n FAIRE
+        Lire taille // taille des vecteurs
+
+        // Remplissage des vecteurs
+        POUR j de 0 à taille-1 FAIRE
+            Lire v1[j]
+        FINPOUR
+
+        POUR j de 0 à taille-1 FAIRE

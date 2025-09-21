@@ -1,0 +1,42 @@
+Algorithme SommeElementsDistincts
+Variables
+    A, B : tableau d'entiers
+    i, j : entier
+    somme : entier
+    trouve : booléen
+
+Début
+    // Initialiser les ensembles
+    A ← [3, 1, 7, 9]
+    B ← [2, 4, 1, 9, 3]
+
+    somme ← 0
+
+    // Parcourir le premier ensemble
+    POUR i de 0 à longueur(A)-1 FAIRE
+        trouve ← FAUX
+        POUR j de 0 à longueur(B)-1 FAIRE
+            SI A[i] = B[j] ALORS
+                trouve ← VRAI
+            FINSI
+        FINPOUR
+        SI trouve = FAUX ALORS
+            somme ← somme + A[i]
+        FINSI
+    FINPOUR
+
+    // Parcourir le deuxième ensemble
+    POUR i de 0 à longueur(B)-1 FAIRE
+        trouve ← FAUX
+        POUR j de 0 à longueur(A)-1 FAIRE
+            SI B[i] = A[j] ALORS
+                trouve ← VRAI
+            FINSI
+        FINPOUR
+        SI trouve = FAUX ALORS
+            somme ← somme + B[i]
+        FINSI
+    FINPOUR
+
+    Écrire "Somme des éléments distincts : ", somme
+Fin
